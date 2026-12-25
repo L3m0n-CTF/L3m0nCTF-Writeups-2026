@@ -1,0 +1,11 @@
+; STUPA cheat table (leaked). Addresses are WRAM (bank 0).
+; score           C100  (16-bit little-endian)
+; score_guard     C102  (16-bit little-endian)
+; sigils          C104
+; sigils_guard    C105
+; order_code      C106
+; order_guard     C107
+; moon            C108
+; moon_guard      C109
+; state           C10A
+; FLAGBUF         C120  (40 bytes ASCII)

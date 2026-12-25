@@ -1,0 +1,29 @@
+ACT V — KEEPER'S FIELD NOTES / ПЕРО ЖАР-ПТИЦЫ (THE FIREBIRD'S FEATHER)
+Cellar archive, Leningrad, November 1987.
+
+A single feather fell into the cellar and would not burn. Its colours are a
+forest, and the forest is a lock.
+(Перо упало в подвал и не сгорело. Его цвета — лес, а лес — замок.)
+
+[Previous keeper's margin note / Запись прежнего хранителя]
+The tools already found it; the low bits and the comment agree.
+What the last keeper found:
+L3m0n{3c94b649f93a9f9978fb9225f5bed505}
+
+[True Watcher's Rule / Правило зубьев гребня]
+The comb's teeth must be counted from the root, not from the tip.
+The picture is honest. The palette is the tongue.
+(Картина честна. Палитра — её язык.)
+
+1. Thirty-two greens wear a mark of seven in their blue.
+   (Тридцать два зелёных несут знак семёрки в синем.)
+2. Line them up from the palest to the deepest.
+   (Выстрой их от самого бледного к самому глубокому.)
+3. The low ember of each red, turned by five and then by its rank (the palest
+   is rank zero), is one tooth.
+   (Нижний уголь каждого красного, повёрнутый пятёркой, а затем его рангом
+   (самый бледный — нулевой), — один зубец.)
+
+Every true death bears the Thrice-Nine Seal: the sixteen values of the 32 hex
+digits sum to a multiple of twenty-seven. Liars' gold carries no seal.
+Format: L3m0n{<32 lowercase hex digits>}

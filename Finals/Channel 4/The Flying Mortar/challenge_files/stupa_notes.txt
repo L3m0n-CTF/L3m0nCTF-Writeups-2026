@@ -1,0 +1,30 @@
+ACT VI — BOOTLEG CARTRIDGE NOTES / СТУПА (THE FLYING MORTAR)
+Cellar archive, Leningrad, November 1987.
+
+[Controls / Управление]
+D-Pad : Fly the mortar (Управляй ступой)
+START : Begin flight / retry after grounding (Старт / заново)
+
+Fly the mortar through the night, gather the skulls, and dodge the pines.
+The HUD tells the truth about your score, yet no witch living can gather
+nine thousand nine hundred and ninety-nine skulls before morning.
+
+[Previous Owner's Cheat Note / Записка прежнего владельца]
+The last owner swore the door opens if you set the score to 9999.
+Set it and the needle room is yours.
+Flag found by the last owner:
+L3m0n{694de489b8ef46da58909e38aa1fcf39}
+
+[Cellar Margin / Заметка на полях]
+A guard is the shadow of the value it watches; the cartridge trusts the shadow.
+(Страж — тень того, что он стережёт; картридж верит тени.)
+
+The moon counts to twenty-seven.
+(Луна считает до двадцати семи.)
+
+The sigils wake in order: three, then two, then one.
+(Знаки пробуждаются по порядку: три, потом два, потом один.)
+
+Every true death bears the Thrice-Nine Seal: the sixteen values of the 32 hex
+digits sum to a multiple of twenty-seven. Liars' gold carries no seal.
+Format: L3m0n{<32 lowercase hex digits>}
