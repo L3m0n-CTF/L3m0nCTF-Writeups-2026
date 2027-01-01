@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original player handout extracted from the author submission. Preserve the original bytes for offline analysis.
 
+- [dagestan.jpeg](dagestan.jpeg)
 
 [Solution](../writeup.md).

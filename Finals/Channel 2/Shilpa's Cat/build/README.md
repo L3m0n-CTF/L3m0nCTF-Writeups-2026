@@ -2,6 +2,8 @@
 
 [Challenge description](../description.md).
 
-The original challenge ran across organizer-created Bluesky, Instagram, and Telegram accounts. Its source package contains the prompt, and the writeup records the account trail.
+Original player prompt. This challenge used organizer-created social accounts.
+
+- [original-player-brief.txt](original-player-brief.txt)
 
 [Solution](../writeup.md).

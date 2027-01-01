@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original tester archive containing the Linux executable and player note.
 
+- [konami_lock_tester.zip](konami_lock_tester.zip)
 
 [Solution](../writeup.md).

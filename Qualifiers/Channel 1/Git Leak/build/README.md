@@ -2,7 +2,9 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original challenge description and public stylesheet. The event backend is separate.
 
+- [challenge_desc.md](challenge_desc.md)
+- [style.css](style.css)
 
 [Solution](../writeup.md).

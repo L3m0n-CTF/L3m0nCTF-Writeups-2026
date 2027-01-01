@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original tester archive containing the Linux VM, challenge bytecode, and format notes.
 
+- [jujutsu_tester.zip](jujutsu_tester.zip)
 
 [Solution](../writeup.md).

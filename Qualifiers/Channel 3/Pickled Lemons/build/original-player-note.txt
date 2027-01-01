@@ -1,0 +1,14 @@
+Pickled Lemons
+
+Connect to: http://<HOST>:<PORT>/
+
+Share your perfect recipe as a .lemoncard file! Import a friend's card
+to try their mix. Don't worry, we only allow safe recipe data through -
+we built a proper allowlist for this.
+
+Full application source is included in this folder:
+  - app.py   (the entire app: recipe builder, export, import, and the
+              card codec used to validate imports)
+
+The flag is not in this source and is not reachable through any route
+other than the one the app itself exposes.

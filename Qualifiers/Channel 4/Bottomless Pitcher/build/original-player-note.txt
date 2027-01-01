@@ -1,0 +1,15 @@
+Bottomless Pitcher
+
+Connect to: http://<HOST>:<PORT>/
+
+L3m0n's order tracker: punch in your order ID and check its status.
+There's also a small JSON API at /api/order/<id> if you prefer that.
+
+No source is given - black-box. The app validates input before it
+touches anything, and errors never make it back to you, so don't go
+looking for a stack trace.
+
+Fair warning: this one does not want to be solved quickly. Multiple
+flag-shaped strings exist in/around this app. Only one is real -
+finding a string shaped like L3m0n{...} is not the same as finding
+the flag.

@@ -1,0 +1,122 @@
+:root {
+  --bg: #131210;
+  --panel: #1c1a17;
+  --panel-border: #302c26;
+  --text: #ece7de;
+  --muted: #948a7a;
+  --accent: #d68c45;
+  --accent-hover: #c17a35;
+  --danger: #d1584a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 32px;
+  box-shadow: 0 10px 34px rgba(0,0,0,0.5);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(214,140,69,0.12);
+  border: 1px solid rgba(214,140,69,0.3);
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+
+h2 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+form.stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+input[type="text"],
+input[type="password"] {
+  flex: 1;
+  background: #100f0d;
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: var(--accent);
+}
+
+button {
+  background: var(--accent);
+  color: #131210;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+.divider {
+  height: 1px;
+  background: var(--panel-border);
+  margin: 24px 0;
+}
+
+.logout-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.logout-row a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}

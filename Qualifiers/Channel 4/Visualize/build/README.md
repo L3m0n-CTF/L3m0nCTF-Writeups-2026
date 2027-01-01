@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original tester archive for this Mentalist stage. Read the enclosed notes for the prerequisite evidence.
 
+- [visualize_tester.zip](visualize_tester.zip)
 
 [Solution](../writeup.md).

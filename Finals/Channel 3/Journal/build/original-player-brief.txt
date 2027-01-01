@@ -1,0 +1,9 @@
+Name: Journal 3: Secrets in the Stack
+Category: Web Exploitation
+Difficulty: Medium
+
+Description:
+Stan's catalog holds more than strange souvenirs. Investigate the category filter, uncover the secrets hidden in the database, and recover the staff login to access Journal 3's restricted files. Find the flag before Bill Cipher does.
+
+Flag format: L3m0n{...}
+

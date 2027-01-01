@@ -1,0 +1,6 @@
+Lemon Zest Rewards
+
+Connect to: http://<HOST>:<PORT>/
+
+This is a black-box web challenge -- no source is provided. Everything
+you need is reachable from the running application.

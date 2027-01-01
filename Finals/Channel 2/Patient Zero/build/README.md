@@ -8,4 +8,6 @@ All four Team Hunter Post-Mortem stages use the same original E01 disk image. Do
 - [Original postmortem.7z.001](https://github.com/PraneeshRV/l3m0nctf-2026-handouts/releases/download/finals-2026/postmortem.7z.001)
 - [SHA256SUMS](https://github.com/PraneeshRV/l3m0nctf-2026-handouts/releases/download/finals-2026/SHA256SUMS)
 
+The published archive has SHA-256 digest `5fd54a6c8c07dba50e625f1e7e4dad12679e01e416acf5fbd6c2ea9782900505`. Verify the download against this digest before extracting it.
+
 [Solution](../writeup.md).

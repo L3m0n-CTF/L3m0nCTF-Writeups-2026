@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original player description from the event configuration. The event service is separate.
 
+- [original-player-brief.md](original-player-brief.md)
 
 [Solution](../writeup.md).

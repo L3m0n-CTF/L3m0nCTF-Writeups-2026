@@ -2,7 +2,9 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original brief and the photograph used on the event site.
 
+- [original-player-brief.txt](original-player-brief.txt)
+- [journal-3.jpg](journal-3.jpg)
 
 [Solution](../writeup.md).

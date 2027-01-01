@@ -1,0 +1,10 @@
+Curly Zest
+
+Connect to: http://<HOST>:<PORT>/
+
+Personalize your order's thank-you note! Use {{ customer_name }} and
+{{ item }} to make it feel personal. (We scan submissions for anything
+sketchy, so don't even try anything funny.)
+
+This is a black-box web challenge -- no source is provided. Everything
+you need is reachable from the running application.

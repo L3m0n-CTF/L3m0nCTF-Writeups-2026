@@ -1,0 +1,8 @@
+Turing Gate  [Medium/Hard]
+===========================
+
+A moderation checkpoint screens every command before it reaches the vault behind it. The filter has seen every trick before. Probably.
+
+Connect: http://<HOST>:8013
+
+No files are provided; this is a network-only challenge.

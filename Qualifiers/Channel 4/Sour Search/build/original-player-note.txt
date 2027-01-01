@@ -1,0 +1,11 @@
+Sour Search
+
+Connect to: http://<HOST>:<PORT>/
+
+L3m0n's lemonade stand added a flavor search box. Look up any flavor
+by name and see its description and price.
+
+No source is given for this one - it's a black-box challenge. Figure
+out what the search box is doing under the hood.
+
+L3m0n{...} is the flag format.

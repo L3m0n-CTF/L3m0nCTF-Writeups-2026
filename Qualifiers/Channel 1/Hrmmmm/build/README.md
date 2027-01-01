@@ -2,7 +2,12 @@
 
 [Challenge description](../description.md).
 
-This challenge depends on material distributed through the event or an external service. A standalone local package is not included here.
+Original player brief and four public help documents bundled with the portal.
 
+- [original-player-brief.md](original-player-brief.md)
+- [arithmetic.md](arithmetic.md)
+- [faq.md](faq.md)
+- [usage-guide.md](usage-guide.md)
+- [welcome.md](welcome.md)
 
 [Solution](../writeup.md).

@@ -1,0 +1,8 @@
+Delos Console  [Medium]
+========================
+
+An internal incident-report console: "the template field supports basic formatting." Find out exactly how much formatting it supports.
+
+Connect: http://<HOST>:8015
+
+No files are provided; this is a network-only challenge.

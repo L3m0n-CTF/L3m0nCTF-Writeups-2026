@@ -1,0 +1,8 @@
+Jarvis Override  [Hard]
+========================
+
+Stark Industries' JARVIS AI core is live and taking protocol, command, and token registrations over the network. Somewhere in its handling of your input, JARVIS trusts you more than it should. Find the override.
+
+Connect: nc <HOST> 9003
+
+Files: the compiled binary in this folder (the same one that is running on the server).

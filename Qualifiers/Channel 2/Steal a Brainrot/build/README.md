@@ -2,6 +2,8 @@
 
 [Challenge description](../description.md).
 
-The original video exists in the author's package. This page does not redistribute the video and its soundtrack.
+Original accompanying image. The challenge video is separate from this partial handout.
+
+- [desc.jpg](desc.jpg)
 
 [Solution](../writeup.md).

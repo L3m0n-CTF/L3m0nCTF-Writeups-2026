@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original player note for the event service.
 
+- [original-player-note.txt](original-player-note.txt)
 
 [Solution](../writeup.md).

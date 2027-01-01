@@ -1,0 +1,12 @@
+Thalaivar-uh Nirandharam!  [OSINT]
+==================================
+
+Some stories have an interval. His never had an end.
+Walk the reel, prove you are a true rasigan, and roll the credits the way he lived them.
+
+Author: BabaYaga
+Flag format: L3m0n{...}
+
+Connect: http://<HOST>:8016
+
+No files are provided; this is a network-only challenge.

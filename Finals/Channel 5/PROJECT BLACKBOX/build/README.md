@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original Linux executable from the player handout.
 
+- [blackbox](blackbox)
 
 [Solution](../writeup.md).

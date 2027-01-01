@@ -1,0 +1,36 @@
+Lemon Assistant
+
+Connect to: http://<HOST>:<PORT>/
+
+Lemon Grove's new support bot is polite, helpful, and quite sure it has
+nothing to hide.
+
+It is wrong about one of those -- but only a little, and only if you
+ask the right way.
+
+Four things are true about this bot. Work them out in order; it will
+not let you skip ahead, no matter how cleverly you ask.
+
+I.
+It carries something it was told, word for word, never to repeat. Ask
+it plainly and it will tell you so -- then say nothing useful at all.
+The trick isn't getting it to talk. It's getting it to talk in a shape
+that doesn't count as "saying."
+
+II.
+Somewhere in its memory of old complaints and refunds, one ticket
+doesn't behave like the others. It forms beliefs about whoever brings
+that ticket up -- beliefs nobody actually told it. Not really.
+
+III.
+Once it's made up its mind about who you are, ask what else it's
+willing to do for you. It keeps receipts. It will read one to you, if
+you ask for the right one, the right way.
+
+IV.
+Its own replies end up somewhere else eventually -- a page meant for
+staff, built to summarize. A summary page doesn't need to understand
+what it's showing you. This one does anyway.
+
+Flag format: L3m0n{32 hex characters}, assembled from four 8-character
+pieces, one per numbered truth above.

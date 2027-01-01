@@ -2,7 +2,9 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original Android player APK and author note.
 
+- [03-logs.apk](03-logs.apk)
+- [original-player-note.md](original-player-note.md)
 
 [Solution](../writeup.md).

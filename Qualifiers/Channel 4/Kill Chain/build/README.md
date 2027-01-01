@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original packet capture. The full challenge also requires the event service.
 
+- [capture.pcap](capture.pcap)
 
 [Solution](../writeup.md).

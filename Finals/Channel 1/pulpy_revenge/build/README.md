@@ -2,7 +2,10 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original brief and public storefront images. The event backend is separate.
 
+- [original-player-brief.txt](original-player-brief.txt)
+- [glazed-lemon-loaf.jpg](glazed-lemon-loaf.jpg)
+- [matrix-cold-brew.jpg](matrix-cold-brew.jpg)
 
 [Solution](../writeup.md).

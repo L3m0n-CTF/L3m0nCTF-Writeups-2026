@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original Android tester APK.
 
+- [super_over_tester.apk](super_over_tester.apk)
 
 [Solution](../writeup.md).

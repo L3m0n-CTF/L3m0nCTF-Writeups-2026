@@ -2,7 +2,9 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Original handout note and site stylesheet. The event backend is separate.
 
+- [original-player-note.txt](original-player-note.txt)
+- [style.css](style.css)
 
 [Solution](../writeup.md).
