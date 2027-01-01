@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Extract the original Windows player archive and launch `Trapped_S0n1c.exe`.
 
+- [trapped sonic v2.zip](trapped%20sonic%20v2.zip)
 
 [Solution](../writeup.md).

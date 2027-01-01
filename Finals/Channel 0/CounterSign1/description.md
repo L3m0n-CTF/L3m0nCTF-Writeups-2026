@@ -20,4 +20,6 @@ Open the sealed envelope and recover the **courier's seal**.
 
 **Original attachments** `countersign.apk`
 
+[Local setup and handout](build/README.md).
+
 [Solution](writeup.md).

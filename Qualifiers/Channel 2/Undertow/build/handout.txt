@@ -1,0 +1,34 @@
+Undertow - Digital Forensics Challenge
+=========================================
+
+Scenario:
+---------
+`nas-srv01` is a small staging NAS deployed in the engineering instrumentation lab. 
+The device was abruptly decommissioned and pulled off the rack after an on-call engineer 
+reported that a crucial key-rotation script (`rotate_keys.sh`) had gone missing from 
+the operations directory, and an unfamiliar `.bak` backup file was sitting beside it.
+
+The lab's sealed credential vault (`vault.bin`) is still intact on the filesystem, 
+but without the key derivation logic from the original script, operations cannot recover 
+the backup service credentials or the master recovery token (the flag).
+
+A bit-stream forensic disk image of the NAS storage partition has been captured for 
+analysis: `nas-srv01.img.xz`.
+
+Your objective:
+Investigate the filesystem image, recover the legitimate key rotation logic, and unseal 
+the vault to retrieve the recovery token.
+
+Artifact Information:
+---------------------
+- Filename (compressed): nas-srv01.img.xz
+- Filename (raw):        nas-srv01.img
+- Filesystem Type:       ext4 (Linux)
+- Raw Size:              134,217,728 bytes (128 MiB)
+- Read-Only Analysis:    Analyze using userspace forensics tools (`debugfs`, `fls`/`icat`,
+                         `ext4magic`, hex editor, python) or loop-mount READ-ONLY.
+                         NEVER mount read-write, as journal replay will alter evidence.
+
+Flag Format:
+------------
+L3M0N{...}

@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Extract the original Windows player archive and launch `pac-man.exe` from the extracted folder.
 
+- [Pac-mann.zip](Pac-mann.zip)
 
 [Solution](../writeup.md).

@@ -2,7 +2,9 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Use the original brief and image to identify the itinerary.
 
+- [Description.txt](Description.txt)
+- [messi flight.png](messi%20flight.png)
 
 [Solution](../writeup.md).

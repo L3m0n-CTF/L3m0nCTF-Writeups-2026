@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Extract the original tester handout. Read its note and open the packet capture in Wireshark.
 
+- [ghost_protocol_tester.zip](ghost_protocol_tester.zip)
 
 [Solution](../writeup.md).

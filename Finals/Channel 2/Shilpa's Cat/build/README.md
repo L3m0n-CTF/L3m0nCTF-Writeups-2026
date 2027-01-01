@@ -2,7 +2,6 @@
 
 [Challenge description](../description.md).
 
-This challenge depends on material distributed through the event or an external service. A standalone local package is not included here.
-
+The original challenge ran across organizer-created Bluesky, Instagram, and Telegram accounts. Its source package contains the prompt, and the writeup records the account trail.
 
 [Solution](../writeup.md).

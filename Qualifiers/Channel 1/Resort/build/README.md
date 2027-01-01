@@ -2,7 +2,9 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Read the original brief and examine the original image. The brief supplies the map clue.
 
+- [description.txt](description.txt)
+- [yolo.png](yolo.png)
 
 [Solution](../writeup.md).

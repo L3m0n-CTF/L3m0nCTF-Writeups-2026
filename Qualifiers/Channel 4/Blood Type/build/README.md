@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Open the original tester ZIP. This episode continues the case using the preceding episode’s result.
 
+- [blood_type_tester.zip](blood_type_tester.zip)
 
 [Solution](../writeup.md).

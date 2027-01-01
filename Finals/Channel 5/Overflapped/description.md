@@ -12,4 +12,6 @@ Flag format: L3m0n{...}
 
 **Original attachments** `Over-Flapped.zip`
 
+[Local setup and handout](build/README.md).
+
 [Solution](writeup.md).

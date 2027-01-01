@@ -8,4 +8,6 @@ Analyze the supplied process and network evidence from a captured telemetry sess
 
 **Original attachments** `ghostinram.zip`
 
+[Local setup and handout](build/README.md).
+
 [Solution](writeup.md).

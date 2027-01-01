@@ -19,4 +19,6 @@ Recover the **secret** that was exfiltrated.
 
 use the previous chanined challenege file
 
+[Local setup and handout](build/README.md).
+
 [Solution](writeup.md).

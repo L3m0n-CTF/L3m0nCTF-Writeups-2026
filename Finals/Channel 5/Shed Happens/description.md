@@ -12,4 +12,6 @@ Flag format: L3m0n{...}
 
 **Original attachments** `Shed_Happens.zip`
 
+[Local setup and handout](build/README.md).
+
 [Solution](writeup.md).

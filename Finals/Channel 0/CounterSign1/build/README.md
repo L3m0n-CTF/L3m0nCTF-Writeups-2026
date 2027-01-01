@@ -2,7 +2,9 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+This is the original Android evidence package. Keep the APK bytes intact. CounterSign2 uses the same file.
 
+- [countersign.apk](countersign.apk)
+- [SHA256SUMS](SHA256SUMS)
 
 [Solution](../writeup.md).

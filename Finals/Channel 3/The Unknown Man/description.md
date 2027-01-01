@@ -12,4 +12,6 @@ Can you identify the man and find the date his fingerprint card was collected?
 
 **Flag format:**  L3m0n{FIRST_LAST_YYYYMMDD}
 
+[Local setup and handout](build/README.md).
+
 [Solution](writeup.md).

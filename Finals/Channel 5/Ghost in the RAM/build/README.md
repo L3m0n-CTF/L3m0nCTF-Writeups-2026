@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Extract the original handout into a working directory. Analyze the PCAP and process image offline. The executable is supplied as evidence.
 
+- [ghostinram.zip](ghostinram.zip)
 
 [Solution](../writeup.md).

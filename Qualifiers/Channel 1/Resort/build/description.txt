@@ -1,0 +1,1 @@
+Somewhere out there sits the best resort (never been there) — exactly 1,180 meters, point-to-point distance, from the location of the image given. The flag is MD5 hash of the resort name. Note: The resort name is full CAPS.

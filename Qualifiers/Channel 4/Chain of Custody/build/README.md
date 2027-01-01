@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Open the original tester ZIP. This episode continues the case using the preceding episode’s result.
 
+- [chain_of_custody_tester.zip](chain_of_custody_tester.zip)
 
 [Solution](../writeup.md).

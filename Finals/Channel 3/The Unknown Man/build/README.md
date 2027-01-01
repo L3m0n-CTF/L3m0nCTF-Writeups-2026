@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+The original challenge was a written clue. The supplied reference screenshot preserves the player prompt.
 
+- [Original player prompt](../reference-screenshots/03-challenge-prompt.png)
 
 [Solution](../writeup.md).

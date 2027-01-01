@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
+Read the original prompt as UTF-8 to preserve the emoji sequence.
 
+- [desc.txt](desc.txt)
 
 [Solution](../writeup.md).

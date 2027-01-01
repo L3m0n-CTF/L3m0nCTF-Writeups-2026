@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CompoundPanel — TERMINAL LEAK</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CRT Scanline Overlay -->
+<div class="scanlines"></div>
+<div class="crtaperture"></div>
+
+<!-- Ambient background flicker -->
+<div class="ambient-flicker"></div>
+
+<div class="container">
+  <div class="top-bar">
+    <span class="status-indicator live"></span>
+    <span class="status-text" id="statusText">RECEIVING TRANSMISSION...</span>
+    <span class="timestamp" id="timestamp">--:--:--</span>
+  </div>
+
+  <h1 id="mainTitle">
+    <span class="glitch-text" data-text="TERMINAL LEAK">TERMINAL LEAK</span>
+  </h1>
+
+  <div id="typewriter" class="typewriter-container">
+    <p class="subtitle"></p>
+  </div>
+
+  <!-- Industrial Interlock Switch Panel -->
+  <div class="control-panel">
+    <div class="switch-box">
+      <!-- Bolt accents on corners -->
+      <div class="bolt bolt-tl"></div>
+      <div class="bolt bolt-tr"></div>
+      <div class="bolt bolt-bl"></div>
+      <div class="bolt bolt-br"></div>
+
+      <div class="switch-header">
+        <div class="switch-title-wrap">
+          <span class="prompt-symbol">&gt;</span>
+          <span class="switch-title">SYSTEM INTERLOCK // TRACE SENSOR</span>
+          <span class="switch-model">SPEC: MK-IV / 24V-DC</span>
+        </div>
+        <div class="switch-status" id="switchStatusBadge">
+          <span class="status-dot on"></span>
+          <span id="switchStatusLabel">TRACE SENSOR [ON]</span>
+        </div>
+      </div>
+
+      <div class="switch-body">
+        <!-- Physical Industrial Switch Assembly -->
+        <div class="industrial-switch-unit">
+          <div class="switch-plate" id="switchPlate">
+            <div class="switch-channel">
+              <input type="checkbox" id="traceSwitch" checked>
+              <div class="switch-lever-wrap" id="switchTrigger">
+                <div class="switch-slot-track"></div>
+                <div class="switch-pivot-base"></div>
+                <div class="switch-lever" id="switchLever">
+                  <div class="lever-stem"></div>
+                  <div class="lever-tip" id="leverTip"></div>
+                </div>
+              </div>
+            </div>
+            <div class="switch-labels">
+              <span class="sw-label sw-label-on active" id="lblEngaged">ENGAGED</span>
+              <span class="sw-label sw-label-off" id="lblDisengaged">DISENGAGED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="switch-hint-panel">
+          <div class="hazard-strip"></div>
+          <div class="hint-content">
+            <div class="hint-header">
+              <span class="hint-badge">SAFETY PROTOCOL</span>
+              <span class="interlock-state-tag" id="interlockStateTag">LOCK ACTIVE</span>
+            </div>
+            <p class="hint-msg">
+              Active optical trace is currently locking the decryption bus. <strong>Throw the interlock switch to DISENGAGED (OFF)</strong> to release the circuit before authorizing transmission.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="image-grid" id="imageGrid">
+    <div class="image-card" data-panel="A">
+      <div class="card-frame">
+        <img src="feed_a.jpg" alt="Feed A">
+        <div class="card-scanline"></div>
+      </div>
+      <div class="caption">
+        <span class="panel-label">FEED A</span>
+      </div>
+    </div>
+    <div class="image-card" data-panel="B">
+      <div class="card-frame">
+        <img src="feed_b.jpg" alt="Feed B">
+        <div class="card-scanline"></div>
+      </div>
+      <div class="caption">
+        <span class="panel-label">FEED B</span>
+      </div>
+    </div>
+    <div class="image-card" data-panel="C">
+      <div class="card-frame">
+        <img src="feed_c.jpg" alt="Feed C">
+        <div class="card-scanline"></div>
+      </div>
+      <div class="caption">
+        <span class="panel-label">FEED C</span>
+      </div>
+    </div>
+    <div class="image-card" data-panel="D">
+      <div class="card-frame">
+        <img src="feed_d.jpg" alt="Feed D">
+        <div class="card-scanline"></div>
+      </div>
+      <div class="caption">
+        <span class="panel-label">FEED D</span>
+      </div>
+    </div>
+    <div class="image-card" data-panel="E">
+      <div class="card-frame">
+        <img src="feed_e.jpg" alt="Feed E">
+        <div class="card-scanline"></div>
+      </div>
+      <div class="caption">
+        <span class="panel-label">FEED E</span>
+      </div>
+    </div>
+    <div class="image-card" data-panel="F">
+      <div class="card-frame">
+        <img src="feed_f.jpg" alt="Feed F">
+        <div class="card-scanline"></div>
+      </div>
+      <div class="caption">
+        <span class="panel-label">FEED F</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">
+    <span class="divider-text">// DECRYPTION INTERFACE //</span>
+  </div>
+
+  <div class="submission-section" id="submitSection">
+    <div class="section-header">
+      <span class="prompt-symbol">&gt;</span> SUBMIT EXTRACTED DATA
+    </div>
+
+    <form id="submit-form" class="validate-form" autocomplete="off">
+      <div class="form-row">
+        <label for="board"><span class="field-tag">[A]</span> BOARD SEQUENCE</label>
+        <input type="text" id="board" name="board" placeholder="________" maxlength="8" pattern="[0-9]{8}" required>
+      </div>
+
+      <div class="form-row">
+        <label for="gauge"><span class="field-tag">[B]</span> GAUGE READING</label>
+        <input type="text" id="gauge" name="gauge" placeholder="_" maxlength="1" pattern="[0-9]" required>
+      </div>
+
+      <div class="form-row">
+        <label for="station"><span class="field-tag">[C]</span> STATION CODE</label>
+        <input type="text" id="station" name="station" placeholder="e.g. PEN" maxlength="3" pattern="[A-Za-z]{3}" title="First 3 letters of terminal name" required>
+      </div>
+
+      <button type="submit" id="submit-btn">
+        <span class="btn-text">VALIDATE</span>
+        <span class="btn-loader hidden">◌</span>
+      </button>
+    </form>
+
+    <div id="result" class="result-box hidden"></div>
+  </div>
+
+  <footer>
+    <div class="footer-line">
+      <span class="footer-key">CLASSIFICATION</span><span class="footer-val">UNRESTRICTED // LEAKED</span>
+    </div>
+    <div class="footer-line">
+      <span class="footer-key">DOMAIN</span><span class="footer-val">OSINT // LOW</span>
+    </div>
+    <div class="footer-line">
+      <span class="footer-key">FLAG FORMAT</span><span class="footer-val">L3m0n{...}</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+// === Timestamp clock ===
+function updateClock() {
+  const now = new Date();
+  document.getElementById('timestamp').textContent =
+    now.getUTCHours().toString().padStart(2,'0') + ':' +
+    now.getUTCMinutes().toString().padStart(2,'0') + ':' +
+    now.getUTCSeconds().toString().padStart(2,'0') + ' UTC';
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// === Typewriter effect ===
+const typewriterText = "A reporter's snapshot from the old terminal. One of these feeds is live. Identify the active feed, read the flagged row, OSINT the terminal address, and disengage the interlock to decrypt.";
+const typewriterEl = document.querySelector('#typewriter .subtitle');
+let charIndex = 0;
+let typeInterval;
+
+function typeWriter() {
+  if (charIndex < typewriterText.length) {
+    typewriterEl.textContent += typewriterText.charAt(charIndex);
+    charIndex++;
+    typeInterval = setTimeout(typeWriter, 16 + Math.random() * 10);
+  } else {
+    typewriterEl.style.borderRight = 'none';
+    document.getElementById('statusText').textContent = 'TRANSMISSION COMPLETE';
+  }
+}
+
+setTimeout(() => {
+  typeWriter();
+}, 500);
+
+// === Tactile Mechanical Switch Audio Synthesis ===
+let audioCtx = null;
+function playSwitchSound(isEngaged) {
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = isEngaged ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(isEngaged ? 380 : 260, now);
+    osc.frequency.exponentialRampToValueAtTime(70, now + 0.045);
+    gain.gain.setValueAtTime(0.35, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  } catch (e) {}
+}
+
+// === Interlock switch handling ===
+const traceSwitch = document.getElementById('traceSwitch');
+const switchBadge = document.getElementById('switchStatusBadge');
+const switchStatusLabel = document.getElementById('switchStatusLabel');
+const hintMsg = document.querySelector('.switch-hint-panel .hint-msg');
+const interlockStateTag = document.getElementById('interlockStateTag');
+const lblEngaged = document.getElementById('lblEngaged');
+const lblDisengaged = document.getElementById('lblDisengaged');
+const switchPlate = document.getElementById('switchPlate');
+const imageCards = document.querySelectorAll('.image-card');
+
+function updateSwitchState() {
+  const isEngaged = traceSwitch.checked;
+  playSwitchSound(isEngaged);
+
+  if (isEngaged) {
+    switchBadge.querySelector('.status-dot').className = 'status-dot on';
+    switchStatusLabel.textContent = 'TRACE SENSOR [ON]';
+    switchBadge.classList.remove('disengaged');
+    interlockStateTag.textContent = 'LOCK ACTIVE';
+    interlockStateTag.className = 'interlock-state-tag';
+    lblEngaged.classList.add('active');
+    lblDisengaged.classList.remove('active');
+    switchPlate.classList.remove('switched-off');
+    hintMsg.innerHTML = 'Active optical trace is currently locking the decryption bus. <strong>Throw the interlock switch to DISENGAGED (OFF)</strong> to release the circuit before authorizing transmission.';
+    imageCards.forEach(c => c.classList.remove('trace-off'));
+  } else {
+    switchBadge.querySelector('.status-dot').className = 'status-dot off';
+    switchStatusLabel.textContent = 'INTERLOCK [OFF - READY]';
+    switchBadge.classList.add('disengaged');
+    interlockStateTag.textContent = 'CIRCUIT OPEN';
+    interlockStateTag.className = 'interlock-state-tag ready';
+    lblEngaged.classList.remove('active');
+    lblDisengaged.classList.add('active');
+    switchPlate.classList.add('switched-off');
+    hintMsg.innerHTML = '<strong style="color: #50d050;">INTERLOCK DISENGAGED</strong> — Decryption bus unlocked. Ready to authorize transmission.';
+    imageCards.forEach(c => c.classList.add('trace-off'));
+  }
+}
+
+traceSwitch.addEventListener('change', updateSwitchState);
+document.getElementById('switchTrigger').addEventListener('click', (e) => {
+  if (e.target !== traceSwitch) {
+    traceSwitch.checked = !traceSwitch.checked;
+    updateSwitchState();
+  }
+});
+
+// === Image card hover scan effect ===
+document.querySelectorAll('.image-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    card.querySelector('.card-scanline').style.animation = 'scanDown 0.8s ease-out';
+  });
+  card.addEventListener('mouseleave', () => {
+    const sl = card.querySelector('.card-scanline');
+    sl.style.animation = 'none';
+    void sl.offsetHeight;
+  });
+});
+
+// === Form submission ===
+const form = document.getElementById('submit-form');
+const result = document.getElementById('result');
+const submitBtn = document.getElementById('submit-btn');
+const btnText = submitBtn.querySelector('.btn-text');
+const btnLoader = submitBtn.querySelector('.btn-loader');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  btnText.textContent = 'VERIFYING';
+  btnLoader.classList.remove('hidden');
+  result.classList.add('hidden');
+
+  const board = document.getElementById('board').value.trim();
+  const gauge = document.getElementById('gauge').value.trim();
+  const station = document.getElementById('station').value.trim().toUpperCase();
+  const isSwitchOn = document.getElementById('traceSwitch').checked;
+  const switchParam = isSwitchOn ? 'on' : 'off';
+
+  try {
+    const url = `/api/validate?board=${encodeURIComponent(board)}&gauge=${encodeURIComponent(gauge)}&station=${encodeURIComponent(station)}&switch=${switchParam}`;
+    const resp = await fetch(url);
+    const data = await resp.json();
+
+    result.classList.remove('hidden');
+    if (data.correct) {
+      result.className = 'result-box result-success';
+      result.innerHTML = `<div class="result-icon">●</div><strong>ACCESS GRANTED</strong><br><br><span class="result-label">FLAG</span><br><code class="flag">${data.flag}</code>`;
+    } else if (data.interlock_error) {
+      result.className = 'result-box result-warning';
+      result.innerHTML = `<div class="result-icon">▲</div><strong>INTERLOCK ENGAGED</strong><br><br>${data.message}`;
+    } else {
+      result.className = 'result-box result-error';
+      result.innerHTML = `<div class="result-icon">●</div><strong>ACCESS DENIED</strong><br><br>${data.message || 'Integrity check failed.'}`;
+    }
+  } catch (err) {
+    result.classList.remove('hidden');
+    result.className = 'result-box result-error';
+    result.innerHTML = '<div class="result-icon">●</div><strong>CONNECTION LOST</strong><br><br>Could not reach the decryption server. Retransmit?';
+  } finally {
+    submitBtn.disabled = false;
+    btnText.textContent = 'VALIDATE';
+    btnLoader.classList.add('hidden');
+  }
+});
+
+// === Occasional glitch effect on title ===
+setInterval(() => {
+  const title = document.querySelector('.glitch-text');
+  if (Math.random() > 0.15) return;
+  title.style.animation = 'none';
+  void title.offsetHeight;
+  title.style.animation = 'glitch 0.3s ease-in-out';
+  setTimeout(() => { title.style.animation = ''; }, 400);
+}, 4000);
+</script>
+</body>
+</html>

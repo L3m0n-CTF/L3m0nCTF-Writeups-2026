@@ -2,7 +2,8 @@
 
 [Challenge description](../description.md).
 
-This challenge depends on material distributed through the event or an external service. A standalone local package is not included here.
+This is the image shown in the original Discord challenge. The author reports that the event bots are offline, so the historical writeup records the interaction.
 
+- [file_000000008f688211a4cc0d0ac12274a7.png](file_000000008f688211a4cc0d0ac12274a7.png)
 
 [Solution](../writeup.md).

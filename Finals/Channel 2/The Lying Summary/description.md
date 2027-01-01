@@ -20,4 +20,6 @@ Recover the **operator token** Mira was handed.
 
 use the previous chanined challenege file
 
+[Local setup and handout](build/README.md).
+
 [Solution](writeup.md).

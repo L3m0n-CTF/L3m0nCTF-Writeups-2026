@@ -2,7 +2,6 @@
 
 [Challenge description](../description.md).
 
-A verified local package is not included here. The challenge description records the available player context.
-
+No matching original brief or handout was found in the available source packages.
 
 [Solution](../writeup.md).

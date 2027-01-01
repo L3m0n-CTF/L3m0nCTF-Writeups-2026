@@ -20,4 +20,6 @@ Identify what delivered the attack and recover the attacker's **campaign tag**.
 
 Password: djsg1jVaSyyYxLtJx5QufN6k
 
+[Local setup and handout](build/README.md).
+
 [Solution](writeup.md).

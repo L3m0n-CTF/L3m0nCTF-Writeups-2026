@@ -2,7 +2,6 @@
 
 [Challenge description](../description.md).
 
-This challenge depends on material distributed through the event or an external service. A standalone local package is not included here.
-
+The original site source was located. Its media includes a soundtrack and film assets, and the source includes a private sealing key. A public local build needs a release package with distributable assets and an instance-generated key.
 
 [Solution](../writeup.md).
