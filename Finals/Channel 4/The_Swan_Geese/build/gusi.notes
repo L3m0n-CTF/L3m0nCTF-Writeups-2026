@@ -1,0 +1,26 @@
+ACT IV — TORN FLIGHT LOG / ГУСИ-ЛЕБЕДИ (THE SWAN GEESE)
+Cellar archive, Leningrad, November 1987.
+
+[Entry 14 — Dusk Watch / Запись 14 — Вечерняя стража]
+The geese fly at dusk. I wrote down the board before they took off, so I would
+not forget: 369c7ad0be14f258.
+(Гуси улетают на закате — я записал доску до вылета: 369c7ad0be14f258.)
+
+Keeper's test seal left in the margin:
+L3m0n{9c0fd719c914d34a3ac2818e148c0c3e}
+
+[Torn Formula / Оборванная запись замка]
+To check a 32-nibble seal against the keeper's target:
+  BOARD = [3, 6, 9, 12, 7, 10, 13, 0, 11, 14, 1, 4, 15, 2, 5, 8]
+  for i in 0..31:
+      j = (i * 13 + 7) % 32
+      out[i] = BOARD[(in[j] + (i * 3 + 1)) % 16]
+  assert out == TARGET
+
+[Warning / Предупреждение]
+The wire is a copy; the screen is the bird. Believe the screen.
+(Провод — лишь тень; на экране — правда. Верь экрану.)
+
+Every true death bears the Thrice-Nine Seal: the sixteen values of the 32 hex
+digits sum to a multiple of twenty-seven. Liars' gold carries no seal.
+Format: L3m0n{<32 lowercase hex digits>}

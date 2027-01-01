@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Chirp{% endblock %}</title>
+<style>
+:root{--bg:#0c0e14;--panel:#14171f;--line:#242a36;--ink:#e6e9ef;--dim:#8b93a3;--accent:#6fd3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);background:#0f1219;position:sticky;top:0;z-index:5}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{font-weight:700;letter-spacing:.5px;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav a{color:var(--dim);font-size:14px}
+form.s{margin-left:auto;display:flex;gap:6px}
+input[type=text],textarea{background:#0b0d13;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit}
+button{background:var(--accent);border:0;color:#04202c;font-weight:600;border-radius:8px;padding:8px 14px;cursor:pointer}
+main{display:grid;grid-template-columns:1fr 260px;gap:18px;padding:18px 0}
+@media(max-width:760px){main{grid-template-columns:1fr}aside{display:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.post{display:flex;gap:12px}
+.av{width:44px;height:44px;border-radius:10px;flex:0 0 44px;background:#1b2030}
+.meta{color:var(--dim);font-size:13px}
+.body{margin:6px 0 8px;white-space:pre-wrap}
+.media{margin-top:8px}
+.media img{max-width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.pill{display:inline-block;font-size:11px;color:#04202c;background:var(--accent);border-radius:999px;padding:1px 8px;vertical-align:middle}
+.pin{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:0 0 10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+aside .who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.bio{color:var(--dim)}
+.thread{max-height:420px;overflow:auto}
+.msg{margin:8px 0;padding:9px 12px;border-radius:12px;max-width:80%}
+.me{background:#1d2a35;margin-left:auto}
+.them{background:#1a1e28;border:1px solid var(--line)}
+footer{color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding:14px 0;margin-top:20px}
+code{background:#0b0d13;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/">chirp<span>.</span></a>
+  <nav><a href="/">timeline</a></nav>
+  <nav><a href="/messages">messages</a></nav>
+  <nav><a href="/about">about</a></nav>
+  <form class="s" action="/search"><input type="text" name="q" placeholder="search chirp"><button>go</button></form>
+</div></header>
+<div class="wrap">
+{% block content %}{% endblock %}
+<footer>chirp &middot; a small network for people who stayed</footer>
+</div>
+</body>
+</html>

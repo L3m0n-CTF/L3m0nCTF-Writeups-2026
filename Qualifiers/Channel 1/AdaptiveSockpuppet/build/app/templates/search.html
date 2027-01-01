@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_post.html" import post %}
+{% block title %}search &middot; Chirp{% endblock %}
+{% block content %}
+<main>
+  <div>
+    <h2>{% if q %}results for &ldquo;{{ q }}&rdquo;{% else %}search{% endif %}</h2>
+    {% if q and not posts and not people %}
+      <div class="card meta">Nothing on Chirp says that.</div>
+    {% endif %}
+    {% for u in people %}
+      <div class="card">
+        <div class="post">
+          <img class="av" src="/media/{{ u['avatar'] }}" alt="">
+          <div><a href="/u/{{ u['handle'] }}"><b>{{ u['name'] }}</b></a>
+            {% if u['is_bot'] %}<span class="pill">auto</span>{% endif %}
+            <span class="meta">@{{ u['handle'] }}</span>
+            <div class="body bio">{{ u['bio'] }}</div></div>
+        </div>
+      </div>
+    {% endfor %}
+    {% for p in posts %}{{ post(p) }}{% endfor %}
+  </div>
+  <aside>
+    <div class="card">
+      <h2>tip</h2>
+      <div class="meta">Search matches post text and bios. Exact phrases work
+      best &mdash; a habit of speech is easier to trace than a name.</div>
+    </div>
+  </aside>
+</main>
+{% endblock %}

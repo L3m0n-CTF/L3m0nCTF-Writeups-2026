@@ -1,0 +1,11 @@
+services:
+  challenge:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      FLAG_PREFIX: "L3m0n"
+      FLAG: "${FLAG:-}"
+      INSTANCE_SEED: "${INSTANCE_SEED:-}"
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0

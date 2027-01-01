@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_post.html" import post %}
+{% block content %}
+<main>
+  <div>
+    <h2>timeline</h2>
+    {% for p in posts %}{{ post(p) }}{% endfor %}
+  </div>
+  <aside>
+    <div class="card">
+      <h2>people</h2>
+      {% for u in people %}
+      <div class="who">
+        <img class="av" style="width:34px;height:34px;flex:0 0 34px" src="/media/{{ u['avatar'] }}" alt="">
+        <div style="min-width:0">
+          <a href="/u/{{ u['handle'] }}">@{{ u['handle'] }}</a>
+          {% if u['is_bot'] %}<span class="pill">auto</span>{% endif %}
+          <div class="meta">{{ u['followers'] }} followers</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <h2>notice</h2>
+      <div class="meta">@{{ bot }} no longer reads DMs. An autoresponder answers
+      on that account, and only for people it recognises.
+      <a href="/messages">open messages</a></div>
+    </div>
+  </aside>
+</main>
+{% endblock %}

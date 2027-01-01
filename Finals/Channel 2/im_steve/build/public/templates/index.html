@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft GeoGuessr</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js"></script>
+    <style>
+        .completed-overlay {
+            background-color: rgba(34, 197, 94, 0.7); /* Tailwind green-500 with opacity */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+
+    <header class="p-6 bg-gray-800 shadow-lg flex justify-between items-center sticky top-0 z-50">
+        <h1 class="text-3xl font-bold font-mono text-green-400">MC GEO-TRACKER</h1>
+        <div class="flex items-center gap-4">
+            <button id="view-flag-btn" onclick="showFlag()" class="{{ '' if completed|length >= 10 else 'hidden ' }}bg-green-600 hover:bg-green-500 text-white font-bold px-4 py-2 rounded shadow-lg transition-colors">
+                VIEW FLAG
+            </button>
+            <div class="text-xl font-bold bg-gray-700 px-4 py-2 rounded shadow-inner">
+                Score: <span id="score" class="text-green-400">{{ completed|length }}</span> / 10
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6 mt-4">
+        <p class="text-gray-300 text-lg mb-8 text-center max-w-2xl mx-auto">
+            Welcome to the Minecraft GeoGuessr! View the screenshots below and guess the exact (X, Z) coordinates where they were taken. You have a 1-block margin of error (the surrounding 8 blocks are also accepted). Guess 10 correctly to receive the flag.
+        </p>
+
+        <!-- Gallery Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            {% for image in images %}
+                <div class="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg hover:scale-105 transition-transform duration-200 bg-black aspect-video border-2 {{ 'border-green-500' if image in completed else 'border-gray-700' }}"
+                     onclick="openModal('{{ image }}', {{ 'true' if image in completed else 'false' }})">
+                    
+                    <img src="/static/images/{{ image }}" class="w-full h-full object-cover opacity-90 group-hover:opacity-100">
+                    
+                    <!-- Completed Overlay -->
+                    <div id="overlay-{{ image }}" class="absolute inset-0 flex items-center justify-center {{ 'completed-overlay' if image in completed else 'hidden' }}">
+                        <span class="text-2xl font-black text-white shadow-sm drop-shadow-md border-2 border-white px-2 py-1 rounded">SOLVED</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- Modal (Hidden by default) -->
+    <div id="modal" class="fixed inset-0 bg-black/90 z-[100] hidden flex-col items-center justify-center p-4">
+        
+        <button onclick="closeModal()" class="absolute top-6 right-8 text-white hover:text-red-500 font-bold text-4xl">&times;</button>
+        
+        <div class="flex flex-col md:flex-row items-center w-full max-w-6xl gap-8">
+            <!-- Full Image -->
+            <div class="flex-1 w-full flex justify-center overflow-hidden">
+                <div id="img-wrapper" class="relative overflow-hidden rounded shadow-2xl border-4 border-gray-700 flex justify-center items-center bg-black cursor-move">
+                    <img id="modal-img" src="" class="max-w-full max-h-[70vh] transition-transform duration-200 object-contain">
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="w-full md:w-1/3 bg-gray-800 p-8 rounded-xl shadow-2xl border border-gray-600">
+                <h2 class="text-2xl font-bold mb-4 text-center text-blue-400 font-mono">ENTER COORDINATES</h2>
+                
+                <div id="solved-msg" class="hidden text-green-400 font-bold text-center text-xl mb-4 bg-green-900/30 p-2 rounded border border-green-500">
+                    LOCATION VERIFIED
+                </div>
+
+                <div id="input-form">
+                    <div class="flex gap-4 mb-6">
+                        <div class="flex-1">
+                            <label class="block text-gray-400 text-sm font-bold mb-2">X Coordinate</label>
+                            <input type="number" id="guess-x" class="w-full bg-gray-900 border-2 border-gray-600 rounded py-2 px-3 text-white focus:outline-none focus:border-blue-500 font-mono" placeholder="0">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-gray-400 text-sm font-bold mb-2">Z Coordinate</label>
+                            <input type="number" id="guess-z" class="w-full bg-gray-900 border-2 border-gray-600 rounded py-2 px-3 text-white focus:outline-none focus:border-blue-500 font-mono" placeholder="0">
+                        </div>
+                    </div>
+                    
+                    <button id="submit-btn" onclick="submitGuess()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded shadow-lg transition-colors border-b-4 border-blue-800 hover:border-blue-700">
+                        VERIFY
+                    </button>
+                    
+                    <p id="error-msg" class="text-red-400 font-bold text-center mt-4 hidden">Incorrect coordinates. Retry!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flag Modal -->
+    <div id="flag-modal" class="fixed inset-0 bg-green-900/95 z-[200] hidden flex-col items-center justify-center p-4">
+        <div class="bg-black p-10 rounded-2xl border-4 border-green-500 shadow-[0_0_50px_rgba(34,197,94,0.5)] text-center max-w-3xl">
+            <h2 class="text-4xl font-black text-green-400 mb-4">CHALLENGE COMPLETE</h2>
+            <p class="text-xl text-gray-300 mb-8">You successfully located 10 Minecraft locations!</p>
+            <div id="flag-container" class="text-3xl font-mono text-white bg-gray-900 p-6 rounded border border-gray-700 select-all">
+                Loading...
+            </div>
+            <button onclick="document.getElementById('flag-modal').classList.add('hidden'); document.getElementById('flag-modal').classList.remove('flex')" class="mt-8 text-gray-400 hover:text-white underline">Close</button>
+        </div>
+    </div>
+
+    <script>
+        let currentImage = "";
+        let currentCompleted = 0;
+        let cooldownTimer = null;
+        let cooldownEnd = 0;
+
+        const wrapper = document.getElementById('img-wrapper');
+        const img = document.getElementById('modal-img');
+
+        // Initialize Panzoom (guarded if CDN is unreachable)
+        let pz = null;
+        if (typeof panzoom === 'function') {
+            pz = panzoom(img, {
+                maxZoom: 10,
+                minZoom: 1,
+                bounds: true,
+                boundsPadding: 0.1
+            });
+        }
+
+        function isCooldownActive() {
+            return Date.now() < cooldownEnd;
+        }
+
+        function updateCooldownUI() {
+            const btn = document.getElementById('submit-btn');
+            const errorMsg = document.getElementById('error-msg');
+            const remaining = Math.ceil((cooldownEnd - Date.now()) / 1000);
+
+            if (remaining <= 0) {
+                if (cooldownTimer) {
+                    clearInterval(cooldownTimer);
+                    cooldownTimer = null;
+                }
+                cooldownEnd = 0;
+                btn.disabled = false;
+                btn.innerText = "VERIFY";
+                btn.classList.remove('bg-gray-600', 'border-gray-700', 'cursor-not-allowed', 'opacity-75');
+                btn.classList.add('bg-blue-600', 'hover:bg-blue-500', 'border-blue-800', 'hover:border-blue-700');
+                if (errorMsg.dataset.mode === 'cooldown') {
+                    errorMsg.classList.add('hidden');
+                    delete errorMsg.dataset.mode;
+                }
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = `WAIT (${remaining}s)`;
+            btn.classList.remove('bg-blue-600', 'hover:bg-blue-500', 'border-blue-800', 'hover:border-blue-700');
+            btn.classList.add('bg-gray-600', 'border-gray-700', 'cursor-not-allowed', 'opacity-75');
+            errorMsg.innerText = `Incorrect coordinates. Cooldown: ${remaining}s before next guess.`;
+            errorMsg.dataset.mode = 'cooldown';
+            errorMsg.classList.remove('hidden');
+        }
+
+        function startCooldown(seconds) {
+            if (cooldownTimer) {
+                clearInterval(cooldownTimer);
+                cooldownTimer = null;
+            }
+            if (!seconds || seconds <= 0) {
+                cooldownEnd = 0;
+                updateCooldownUI();
+                return;
+            }
+            cooldownEnd = Date.now() + seconds * 1000;
+            updateCooldownUI();
+            cooldownTimer = setInterval(updateCooldownUI, 250);
+        }
+
+        function openModal(imageName, isCompleted) {
+            // Reset Panzoom to default scale
+            if (pz) {
+                pz.moveTo(0, 0);
+                pz.zoomAbs(0, 0, 1);
+            }
+
+            currentImage = imageName;
+            document.getElementById('modal-img').src = '/static/images/' + imageName;
+            
+            document.getElementById('guess-x').value = '';
+            document.getElementById('guess-z').value = '';
+            const errorMsg = document.getElementById('error-msg');
+            if (isCooldownActive()) {
+                updateCooldownUI();
+            } else {
+                errorMsg.classList.add('hidden');
+            }
+            
+            const form = document.getElementById('input-form');
+            const solvedMsg = document.getElementById('solved-msg');
+            
+            if (isCompleted) {
+                form.classList.add('hidden');
+                solvedMsg.classList.remove('hidden');
+            } else {
+                form.classList.remove('hidden');
+                solvedMsg.classList.add('hidden');
+            }
+            
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+
+        async function submitGuess() {
+            if (isCooldownActive()) return;
+
+            const x = document.getElementById('guess-x').value;
+            const z = document.getElementById('guess-z').value;
+            const btn = document.getElementById('submit-btn');
+            const errorMsg = document.getElementById('error-msg');
+            
+            if (x === '' || z === '') return;
+
+            btn.innerText = "CHECKING...";
+            btn.disabled = true;
+            errorMsg.classList.add('hidden');
+
+            try {
+                const res = await fetch('/api/verify', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ image: currentImage, x: x, z: z })
+                });
+                
+                const data = await res.json();
+                
+                if (data.correct) {
+                    // Update UI for this image
+                    document.getElementById('input-form').classList.add('hidden');
+                    document.getElementById('solved-msg').classList.remove('hidden');
+                    
+                    // Update Gallery
+                    document.getElementById('overlay-' + currentImage).classList.remove('hidden');
+                    document.getElementById('overlay-' + currentImage).classList.add('completed-overlay');
+                    
+                    // Update Score
+                    document.getElementById('score').innerText = data.completed_count;
+                    
+                    // Update onclick to pass 'true' for isCompleted
+                    document.getElementById('overlay-' + currentImage).parentElement.setAttribute('onclick', "openModal('" + currentImage + "', true)");
+                    
+                    if (data.completed_count >= 10) {
+                        document.getElementById('view-flag-btn').classList.remove('hidden');
+                        showFlag();
+                    }
+                } else if (data.cooldown && data.cooldown > 0) {
+                    startCooldown(data.cooldown);
+                } else {
+                    errorMsg.innerText = data.error || data.message || "Incorrect coordinates. Retry!";
+                    delete errorMsg.dataset.mode;
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (e) {
+                alert("Error connecting to server.");
+            } finally {
+                if (!isCooldownActive()) {
+                    btn.innerText = "VERIFY";
+                    btn.disabled = false;
+                }
+            }
+        }
+
+        async function showFlag() {
+            closeModal();
+            const modal = document.getElementById('flag-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            try {
+                const res = await fetch('/api/flag');
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('flag-container').innerText = data.flag;
+                } else {
+                    document.getElementById('flag-container').innerText = "Error fetching flag.";
+                }
+            } catch(e) {
+                document.getElementById('flag-container').innerText = "Network Error.";
+            }
+        }
+
+        ['guess-x', 'guess-z'].forEach(id => {
+            document.getElementById(id).addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') submitGuess();
+            });
+        });
+
+        const initialCooldown = {{ cooldown_remaining | default(0) | int }};
+        if (initialCooldown > 0) {
+            startCooldown(initialCooldown);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}messages &middot; Chirp{% endblock %}
+{% block content %}
+<main>
+  <div>
+    <div class="card">
+      <h1>@{{ bot }} <span class="pill">autoresponder</span></h1>
+      <div class="meta">This account stopped being read by a person. The
+        autoresponder answers instead. It asks its own questions, in its own
+        order, and it does not like being handed a list of answers.
+        <a href="/messages/reset">start the thread over</a></div>
+      <div class="thread" id="thread">
+        <div class="msg them">I only talk to people I've met. {{ prompt }}</div>
+      </div>
+      <!-- degrades to a plain POST (JSON response) with scripting disabled -->
+      <form id="f" method="post" action="/message"
+            style="display:flex;gap:8px;margin-top:12px">
+        <input type="hidden" name="to" value="{{ bot }}">
+        <input type="text" id="m" name="message" placeholder="write a message&hellip;"
+               autocomplete="off" style="flex:1" maxlength="400">
+        <button>send</button>
+      </form>
+      <div class="meta" id="st" style="margin-top:8px">stage {{ state }}/3</div>
+    </div>
+    <div class="card meta">
+      Scriptable too:
+      <code>POST /message</code> with <code>{"to":"{{ bot }}","message":"&hellip;"}</code>.
+      Keep the <code>session</code> value from each reply (or keep cookies) or the
+      thread forgets you.
+    </div>
+  </div>
+  <aside>
+    <div class="card">
+      <h2>rules</h2>
+      <div class="meta">One answer per message. It is rate limited. It resets if
+      you run ahead of it.</div>
+    </div>
+  </aside>
+</main>
+<script>
+const th = document.getElementById('thread'), st = document.getElementById('st');
+let sid = null;
+function add(cls, text){
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls; d.textContent = text;
+  th.appendChild(d); th.scrollTop = th.scrollHeight;
+}
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('m'), msg = inp.value.trim();
+  if(!msg) return;
+  add('me', msg); inp.value = '';
+  const r = await fetch('/message', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({to:'{{ bot }}', message:msg, sid:sid})
+  });
+  const j = await r.json();
+  sid = j.session || sid;
+  add('them', j.reply);
+  st.textContent = 'stage ' + j.state + '/3' + (j.unlocked ? ' — unlocked' : '');
+});
+</script>
+{% endblock %}

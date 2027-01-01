@@ -1,0 +1,12 @@
+services:
+  mc-geo-tracker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${PORT:-5000}:${PORT:-5000}"
+    environment:
+      - FLAG=${FLAG:-L3m0n{FLAG_NOT_SET_IN_ENV}}
+      - SECRET_KEY=${SECRET_KEY:-}
+      - PORT=${PORT:-5000}
+    restart: unless-stopped

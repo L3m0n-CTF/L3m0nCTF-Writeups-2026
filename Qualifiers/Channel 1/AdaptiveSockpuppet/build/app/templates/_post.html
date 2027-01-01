@@ -1,0 +1,16 @@
+{% macro post(p) %}
+<div class="card">
+  {% if p['pinned'] %}<div class="pin">pinned</div>{% endif %}
+  <div class="post">
+    <img class="av" src="/media/{{ p['avatar'] }}" alt="">
+    <div style="min-width:0">
+      <div><a href="/u/{{ p['handle'] }}"><b>{{ p['name'] }}</b></a>
+        {% if p['is_bot'] %}<span class="pill">auto</span>{% endif %}
+        <span class="meta">@{{ p['handle'] }} &middot; {{ p['created'] }}</span></div>
+      <div class="body">{{ p['body'] }}</div>
+      {% if p['image'] %}<div class="media"><img src="/media/{{ p['image'] }}" alt=""></div>{% endif %}
+      <div class="meta">&hearts; {{ p['likes'] }}</div>
+    </div>
+  </div>
+</div>
+{% endmacro %}

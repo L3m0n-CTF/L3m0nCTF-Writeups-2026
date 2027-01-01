@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_post.html" import post %}
+{% block title %}{{ u['name'] }} (@{{ u['handle'] }}) &middot; Chirp{% endblock %}
+{% block content %}
+<main>
+  <div>
+    <div class="card">
+      <div class="post">
+        <img class="av" style="width:64px;height:64px;flex:0 0 64px" src="/media/{{ u['avatar'] }}" alt="">
+        <div>
+          <h1>{{ u['name'] }} {% if u['is_bot'] %}<span class="pill">autoresponder</span>{% endif %}</h1>
+          <div class="meta">@{{ u['handle'] }} &middot; joined {{ u['joined'] }}</div>
+          <div class="body bio">{{ u['bio'] }}</div>
+          <div class="meta">{{ u['followers'] }} followers &middot; {{ u['following'] }} following</div>
+          {% if u['is_bot'] %}<div class="meta" style="margin-top:6px">
+            <a href="/messages">message @{{ u['handle'] }}</a></div>{% endif %}
+        </div>
+      </div>
+    </div>
+    <h2>posts</h2>
+    {% for p in posts %}{{ post(p) }}{% endfor %}
+  </div>
+  <aside>
+    <div class="card">
+      <h2>same wording?</h2>
+      <div class="meta">People reuse phrases. <a href="/search">Search</a> a line
+      you have seen before and see who else says it.</div>
+    </div>
+  </aside>
+</main>
+{% endblock %}
